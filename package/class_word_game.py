@@ -44,7 +44,6 @@ class WordGame:
         # 게임 횟수 카운트 변수
         # cnt = 1
         # cor_cnt = 0 # 정답 카운트
-        game_time = 0
         # 게임 시작 시간
         start = time.time()
         while self.cnt <= 5 :
@@ -101,9 +100,18 @@ class WordGame:
         self.wordLoad()
         # - 워드 게임 실행하는 기능 모듈화 : gameRun()
         self.gameRun()
+
         # - 게임 결과 출력 : scorePrint
         self.scorePrint()
 
+        # 파일저장 하기, result.csv
+        # output/result.csv
+        # output이 존재하지 않으면 폴더 생성, 있으면 파일저장.
+        
+        # csv 파일 저장 형태
+        # 맞춘갯수,걸린기간
+        # 3,2.456
+        # 4,3.123
 
 if __name__ == "__main__":
     # 게임 객체화

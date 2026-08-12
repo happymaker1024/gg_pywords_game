@@ -96,12 +96,32 @@ def scorePrint(cor_cnt, et):
 
     print(f"게임종료 : 맞춘 갯수 {cor_cnt}, 걸린 시간 {et}")
 
+def scoreSave(cor_cnt, et):
+    # 게임 결과 파일에 누적 저장
+    import os
+    os.makedirs("output", exist_ok=True) # 폴더가 존재하지 않으면 생성함.
 
-if __name__ == "__main__":
-    # print(__name__)s
+    # 파일이 없거나 비어 있으면 처음 저장하는 것으로 판단
+    result_path = "output/result.csv"
+    is_new_file = not os.path.exists(result_path) or os.path.getsize(result_path) == 0
+    with open(result_path, "a", encoding="UTF8") as file:
+        # 처음 생성할 때만 헤더 저장
+        if is_new_file:
+            file.write("게임시간(초),정답갯수\n")
+
+        # 게임 결과 누적 저장
+        file.write(f"{cor_cnt},{et}\n")
+
+def run():
     # - 워드 파일을 로딩하여 words 리스트에 대입하는 기능 모듈화 : wordLoad()
     words = wordLoad()
     # - 워드 게임 실행하는 기능 모듈화 : gameRun()
     cor_cnt, et = gameRun(words)
     # - 게임 결과 출력 : scorePrint
     scorePrint(cor_cnt, et)
+    scoreSave(cor_cnt, et)
+
+
+if __name__ == "__main__":
+    # print(__name__)
+    run()
